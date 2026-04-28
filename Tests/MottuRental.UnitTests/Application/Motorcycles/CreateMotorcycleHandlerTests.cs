@@ -33,7 +33,7 @@ namespace MottuRental.UnitTests.Application.Motorcycles
             var exception = await Assert.ThrowsAsync<Exception>(() =>
                 _handler.Handle(command, CancellationToken.None));
 
-            Assert.Equal("Placa já cadastrada", exception.Message);
+            Assert.Equal("A placa informada já está cadastrada.", exception.Message);
         }
     }
 }
