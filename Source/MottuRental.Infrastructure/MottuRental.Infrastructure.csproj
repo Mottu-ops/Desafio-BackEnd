@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0-preview.2.efcore.9.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0" />
+
+		<PackageReference Include="Dapper" Version="2.1.35" />
+
+		<PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
+
+		<ProjectReference Include="..\MottuRental.Domain\MottuRental.Domain.csproj" />
+		<ProjectReference Include="..\MottuRental.Application\MottuRental.Application.csproj" />
+	</ItemGroup>
+
+</Project>
