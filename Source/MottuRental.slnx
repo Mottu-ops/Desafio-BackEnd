@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="../Tests/MottuRental.ArchitectureTests/MottuRental.ArchitectureTests.csproj" />
+  <Project Path="../Tests/MottuRental.EndToEndTests/MottuRental.EndToEndTests.csproj" />
+  <Project Path="../Tests/MottuRental.IntegrationTests/MottuRental.IntegrationTests.csproj" />
+  <Project Path="../Tests/MottuRental.UnitTests/MottuRental.UnitTests.csproj" />
+  <Project Path="MottuRental.Api/MottuRental.Api.csproj" />
+  <Project Path="MottuRental.Application/MottuRental.Application.csproj" />
+  <Project Path="MottuRental.Domain/MottuRental.Domain.csproj" />
+  <Project Path="MottuRental.Infrastructure/MottuRental.Infrastructure.csproj" />
+</Solution>

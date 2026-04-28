@@ -1,0 +1,6 @@
+@MottuRental.Api_HostAddress = http://localhost:5063
+
+GET {{MottuRental.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

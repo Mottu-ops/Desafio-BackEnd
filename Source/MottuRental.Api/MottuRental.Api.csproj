@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.0" />
+
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+
+		<PackageReference Include="Scalar.AspNetCore" Version="2.0.9" />
+
+		<PackageReference Include="MediatR" Version="12.4.1" />
+
+		<ProjectReference Include="..\MottuRental.Application\MottuRental.Application.csproj" />
+		<ProjectReference Include="..\MottuRental.Infrastructure\MottuRental.Infrastructure.csproj" />
+	</ItemGroup>
+
+</Project>
