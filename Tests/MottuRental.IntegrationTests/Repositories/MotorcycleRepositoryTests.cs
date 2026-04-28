@@ -2,9 +2,7 @@
 using MottuRental.Domain.Entities;
 using MottuRental.Infrastructure.Context;
 using MottuRental.Infrastructure.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Xunit; 
 
 namespace MottuRental.IntegrationTests.Repositories
 {
@@ -26,7 +24,9 @@ namespace MottuRental.IntegrationTests.Repositories
         {
             // Arrange
             var context = GetDatabaseContext();
-            var repository = new MotorcycleRepository(context, null!);
+
+            var repository = new MotorcycleRepository(context);
+
             var motorcycle = new Motorcycle(2024, "Fazer 250", "BRA2E24");
 
             // Act

@@ -1,13 +1,11 @@
-﻿using Dapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MottuRental.Domain.Entities;
 using MottuRental.Domain.Repositories;
 using MottuRental.Infrastructure.Context;
-using System.Data;
 
 namespace MottuRental.Infrastructure.Repositories;
 
-public class MotorcycleRepository(ApplicationDbContext context, IDbConnection dbConnection) : IMotorcycleRepository
+public class MotorcycleRepository(ApplicationDbContext context) : IMotorcycleRepository
 {
     public async Task AddAsync(Motorcycle motorcycle)
     {
@@ -17,15 +15,11 @@ public class MotorcycleRepository(ApplicationDbContext context, IDbConnection db
 
     public async Task<bool> ExistsPlateAsync(string plate)
     {
-        // Busca O(1) via Dapper
-        const string sql = "SELECT 1 FROM Motorcycles WHERE LicensePlate = @Plate LIMIT 1";
-        var result = await dbConnection.ExecuteScalarAsync<int?>(sql, new { Plate = plate });
-        return result.HasValue;
+        return await context.Motorcycles.AnyAsync(x => x.LicensePlate == plate);
     }
 
     public async Task<Motorcycle?> GetByPlateAsync(string plate)
     {
-        // Utilizando EF Core para manter o rastreamento da entidade se necessário
         return await context.Motorcycles.FirstOrDefaultAsync(x => x.LicensePlate == plate);
     }
 
@@ -37,11 +31,13 @@ public class MotorcycleRepository(ApplicationDbContext context, IDbConnection db
 
     public async Task DeleteAsync(Guid id)
     {
-        var bike = await context.Motorcycles.FindAsync(id);
-        if (bike != null)
-        {
-            context.Motorcycles.Remove(bike);
-            await context.SaveChangesAsync();
-        }
+        await context.Motorcycles
+            .Where(x => x.Id == id)
+            .ExecuteDeleteAsync();
+    }
+
+    public async Task<Motorcycle?> GetByIdAsync(Guid id)
+    {
+        return await context.Motorcycles.FindAsync(id);
     }
 }

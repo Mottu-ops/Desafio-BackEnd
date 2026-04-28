@@ -7,7 +7,7 @@ using MottuRental.Infrastructure.Context;
 using MottuRental.Infrastructure.Repositories;
 using MottuRental.Infrastructure.Messaging;
 using System.Data;
-using MySqlConnector; 
+using Npgsql;
 
 namespace MottuRental.Infrastructure
 {
@@ -18,16 +18,15 @@ namespace MottuRental.Infrastructure
             var connectionString = configuration.GetConnectionString("DefaultConnection");
 
             services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+                options.UseNpgsql(connectionString));
 
-            services.AddScoped<IDbConnection>(sp => new MySqlConnection(connectionString));
+            services.AddScoped<IDbConnection>(sp => new NpgsqlConnection(connectionString));
 
             services.AddScoped<IMotorcycleRepository, MotorcycleRepository>();
 
-            services.AddScoped<IMessagingService, RabbitMqService>();
+            services.AddSingleton<IMessagingService, RabbitMqService>();
 
             return services;
         }
     }
 }
-
